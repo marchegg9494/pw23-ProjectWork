@@ -1,0 +1,41 @@
+{
+  "cassette_totali_giro": 55,
+  "capacita_veicolo_grande": 60,
+  "capacita_veicolo_piccolo": 50,
+  "tempo_scarico_minuti": 10,
+  "tempo_massimo_consegna_minuti": 60,
+  "prezzi": {
+    "prezzo_gasolio_eur_l": 2.238,
+    "costo_orario_autista": 25.92,
+    "veicolo_grande": {
+      "modello": "Ford Transit Custom 280S (o simile), Hertz gruppo C4",
+      "tariffa_giornaliera": 74.81,
+      "km_inclusi_giorno": 200,
+      "consumo_l_100km": 7.1
+    },
+    "veicolo_piccolo": {
+      "modello": "Fiat Doblò Cargo Maxi (o simile), Hertz gruppo A4",
+      "tariffa_giornaliera": 51.52,
+      "km_inclusi_giorno": 200,
+      "consumo_l_100km": 5.7
+    }
+  },
+  "sensibilita": [
+    {
+      "parametro": "veicolo_piccolo.tariffa_giornaliera",
+      "descrizione": "Noleggio giornaliero del furgone piccolo",
+      "unita": "€/giorno",
+      "da": 20,
+      "a": 80,
+      "passo": 2
+    },
+    {
+      "parametro": "veicolo_grande.tariffa_giornaliera",
+      "descrizione": "Noleggio giornaliero del furgone grande",
+      "unita": "€/giorno",
+      "da": 40,
+      "a": 160,
+      "passo": 4
+    }
+  ]
+}

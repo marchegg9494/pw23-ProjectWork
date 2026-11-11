@@ -1,0 +1,34 @@
+# PW23 – Pianificazione delle consegne di un'impresa agroalimentare
+
+Project work del CdS Informatica per le Aziende Digitali (L-31), Università Telematica Pegaso.
+Traccia PW 23: confronto tra un veicolo (TSP) e due veicoli (VRP) per le consegne
+di un'azienda agricola, risolti per enumerazione completa in Python, con confronto
+economico al variare dei prezzi unitari e pagina HTML dei risultati.
+
+## Esecuzione
+
+Serve Python 3 con matplotlib (`pip install -r requirements.txt`). Dalla cartella del progetto:
+
+```
+python3 src/main.py
+```
+
+Il programma stampa i risultati, li salva in `output/risultati.json` e disegna
+grafi e grafici in `docs/img/`.
+
+## Struttura
+
+- `data/nodi.csv`: deposito e cinque clienti, con abitanti (ISTAT al 1/1/2025) e coordinate.
+- `data/distanze.csv`: km e minuti delle 30 tratte, rilevati su Google Maps il 03/11/2026 nei due sensi.
+- `data/parametri.json`: cassette di un giro, capacità dei furgoni, tempo di scarico, tempo massimo di consegna, prezzi e intervalli dell'analisi di sensibilità.
+- `src/istanza.py`: legge i dati e controlla le condizioni della traccia.
+- `src/domande.py`: ripartizione delle cassette in proporzione agli abitanti, con il metodo dei resti più grandi.
+- `src/percorsi.py`: km, minuti, carico e orari di arrivo di un giro.
+- `src/tsp.py`: scenario 1, un furgone grande: tutti i 120 ordini di visita.
+- `src/vrp.py`: scenario 2, due furgoni piccoli: tutte le 480 ripartizioni con vincolo di capacità.
+- `src/costi.py`: costo di un giro per voce (noleggio, carburante, autista).
+- `src/sensibilita.py`: confronto al variare delle tariffe di noleggio e punti di pareggio.
+- `src/grafici.py`: grafi e grafici con matplotlib.
+- `src/main.py`: il programma da lanciare.
+
+Le fonti dei dati, con link e data di consultazione, sono nel rapporto.

@@ -1,0 +1,3 @@
+# Installazione: pip install -r requirements.txt
+# Il programma usa la libreria standard di Python 3; matplotlib serve solo per disegnare grafi e grafici.
+matplotlib

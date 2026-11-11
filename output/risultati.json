@@ -1,0 +1,420 @@
+{
+  "domande": {
+    "Arsago Seprio": 7,
+    "Casorate Sempione": 9,
+    "Golasecca": 4,
+    "Vergiate": 13,
+    "Cardano al Campo": 22
+  },
+  "scenario_1": {
+    "percorso": [
+      0,
+      3,
+      4,
+      1,
+      2,
+      5,
+      0
+    ],
+    "km": 37.4,
+    "minuti": 116,
+    "carico": 55,
+    "arrivi": {
+      "3": 13.0,
+      "4": 33.0,
+      "1": 56.0,
+      "2": 73.0,
+      "5": 92.0
+    },
+    "soluzioni_generate": 120,
+    "minimo_ultimo_arrivo": 92.0
+  },
+  "scenario_2": {
+    "veicoli": [
+      {
+        "percorso": [
+          0,
+          1,
+          2,
+          5,
+          0
+        ],
+        "km": 24.1,
+        "minuti": 71,
+        "carico": 38,
+        "arrivi": {
+          "1": 11.0,
+          "2": 28.0,
+          "5": 47.0
+        }
+      },
+      {
+        "percorso": [
+          0,
+          3,
+          4,
+          0
+        ],
+        "km": 18.0,
+        "minuti": 56,
+        "carico": 17,
+        "arrivi": {
+          "3": 13.0,
+          "4": 33.0
+        }
+      }
+    ],
+    "km": 42.1,
+    "minuti_totali": 127,
+    "minuti_giro_piu_lungo": 71,
+    "soluzioni_generate": 480,
+    "soluzioni_scartate": 48,
+    "soluzioni_ammissibili": 432
+  },
+  "costi": {
+    "scenario_1": {
+      "noleggio": 74.81,
+      "carburante": 5.94,
+      "autista": 50.11,
+      "totale": 130.86
+    },
+    "scenario_2": {
+      "noleggio": 103.04,
+      "carburante": 5.37,
+      "autista": 54.86,
+      "totale": 163.27
+    }
+  },
+  "sensibilita": [
+    {
+      "parametro": "veicolo_piccolo.tariffa_giornaliera",
+      "descrizione": "Noleggio giornaliero del furgone piccolo",
+      "unita": "€/giorno",
+      "valore_attuale": 51.52,
+      "conviene_oggi": "scenario 1",
+      "pareggio": 35.32,
+      "serie": [
+        {
+          "valore": 20,
+          "scenario_1": 130.86,
+          "scenario_2": 100.23
+        },
+        {
+          "valore": 22,
+          "scenario_1": 130.86,
+          "scenario_2": 104.23
+        },
+        {
+          "valore": 24,
+          "scenario_1": 130.86,
+          "scenario_2": 108.23
+        },
+        {
+          "valore": 26,
+          "scenario_1": 130.86,
+          "scenario_2": 112.23
+        },
+        {
+          "valore": 28,
+          "scenario_1": 130.86,
+          "scenario_2": 116.23
+        },
+        {
+          "valore": 30,
+          "scenario_1": 130.86,
+          "scenario_2": 120.23
+        },
+        {
+          "valore": 32,
+          "scenario_1": 130.86,
+          "scenario_2": 124.23
+        },
+        {
+          "valore": 34,
+          "scenario_1": 130.86,
+          "scenario_2": 128.23
+        },
+        {
+          "valore": 36,
+          "scenario_1": 130.86,
+          "scenario_2": 132.23
+        },
+        {
+          "valore": 38,
+          "scenario_1": 130.86,
+          "scenario_2": 136.23
+        },
+        {
+          "valore": 40,
+          "scenario_1": 130.86,
+          "scenario_2": 140.23
+        },
+        {
+          "valore": 42,
+          "scenario_1": 130.86,
+          "scenario_2": 144.23
+        },
+        {
+          "valore": 44,
+          "scenario_1": 130.86,
+          "scenario_2": 148.23
+        },
+        {
+          "valore": 46,
+          "scenario_1": 130.86,
+          "scenario_2": 152.23
+        },
+        {
+          "valore": 48,
+          "scenario_1": 130.86,
+          "scenario_2": 156.23
+        },
+        {
+          "valore": 50,
+          "scenario_1": 130.86,
+          "scenario_2": 160.23
+        },
+        {
+          "valore": 52,
+          "scenario_1": 130.86,
+          "scenario_2": 164.23
+        },
+        {
+          "valore": 54,
+          "scenario_1": 130.86,
+          "scenario_2": 168.23
+        },
+        {
+          "valore": 56,
+          "scenario_1": 130.86,
+          "scenario_2": 172.23
+        },
+        {
+          "valore": 58,
+          "scenario_1": 130.86,
+          "scenario_2": 176.23
+        },
+        {
+          "valore": 60,
+          "scenario_1": 130.86,
+          "scenario_2": 180.23
+        },
+        {
+          "valore": 62,
+          "scenario_1": 130.86,
+          "scenario_2": 184.23
+        },
+        {
+          "valore": 64,
+          "scenario_1": 130.86,
+          "scenario_2": 188.23
+        },
+        {
+          "valore": 66,
+          "scenario_1": 130.86,
+          "scenario_2": 192.23
+        },
+        {
+          "valore": 68,
+          "scenario_1": 130.86,
+          "scenario_2": 196.23
+        },
+        {
+          "valore": 70,
+          "scenario_1": 130.86,
+          "scenario_2": 200.23
+        },
+        {
+          "valore": 72,
+          "scenario_1": 130.86,
+          "scenario_2": 204.23
+        },
+        {
+          "valore": 74,
+          "scenario_1": 130.86,
+          "scenario_2": 208.23
+        },
+        {
+          "valore": 76,
+          "scenario_1": 130.86,
+          "scenario_2": 212.23
+        },
+        {
+          "valore": 78,
+          "scenario_1": 130.86,
+          "scenario_2": 216.23
+        },
+        {
+          "valore": 80,
+          "scenario_1": 130.86,
+          "scenario_2": 220.23
+        }
+      ]
+    },
+    {
+      "parametro": "veicolo_grande.tariffa_giornaliera",
+      "descrizione": "Noleggio giornaliero del furgone grande",
+      "unita": "€/giorno",
+      "valore_attuale": 74.81,
+      "conviene_oggi": "scenario 1",
+      "pareggio": 107.22,
+      "serie": [
+        {
+          "valore": 40,
+          "scenario_1": 96.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 44,
+          "scenario_1": 100.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 48,
+          "scenario_1": 104.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 52,
+          "scenario_1": 108.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 56,
+          "scenario_1": 112.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 60,
+          "scenario_1": 116.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 64,
+          "scenario_1": 120.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 68,
+          "scenario_1": 124.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 72,
+          "scenario_1": 128.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 76,
+          "scenario_1": 132.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 80,
+          "scenario_1": 136.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 84,
+          "scenario_1": 140.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 88,
+          "scenario_1": 144.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 92,
+          "scenario_1": 148.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 96,
+          "scenario_1": 152.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 100,
+          "scenario_1": 156.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 104,
+          "scenario_1": 160.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 108,
+          "scenario_1": 164.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 112,
+          "scenario_1": 168.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 116,
+          "scenario_1": 172.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 120,
+          "scenario_1": 176.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 124,
+          "scenario_1": 180.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 128,
+          "scenario_1": 184.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 132,
+          "scenario_1": 188.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 136,
+          "scenario_1": 192.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 140,
+          "scenario_1": 196.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 144,
+          "scenario_1": 200.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 148,
+          "scenario_1": 204.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 152,
+          "scenario_1": 208.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 156,
+          "scenario_1": 212.05,
+          "scenario_2": 163.27
+        },
+        {
+          "valore": 160,
+          "scenario_1": 216.05,
+          "scenario_2": 163.27
+        }
+      ]
+    }
+  ]
+}
