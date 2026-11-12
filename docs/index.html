@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un furgone grande o due piccoli?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <span class="marchio">PW23 – Pianificazione delle consegne <span class="corso">· L-31 UniPegaso</span></span>
+  <a href="#contesto">Contesto</a>
+  <a href="#problema">Problema</a>
+  <a href="#dati">Dati</a>
+  <a href="#percorsi">Percorsi</a>
+  <a href="#tempi">Tempi</a>
+  <a href="#costi">Costi</a>
+  <a href="#prezzi">Prezzi</a>
+  <a href="#conclusioni">Conclusioni</a>
+  <a href="#fonti">Fonti</a>
+</nav>
+
+<h1>Un furgone grande o due piccoli?</h1>
+<p class="sottotitolo">Pianificazione e confronto economico delle consegne di mirtilli di un'azienda agricola
+di Somma Lombardo verso cinque clienti nei comuni confinanti.</p>
+<p class="autore">Marco Giani · Project Work PW 23 · Università Telematica Pegaso, Informatica per le Aziende Digitali (L-31)</p>
+
+<h2 id="contesto">1. Contesto</h2>
+<p><strong>Azienda Sant'Anna</strong> è un agriturismo di Somma Lombardo (Via Eugenio Villoresi 140), a pochi
+minuti dall'aeroporto di Malpensa e a ridosso del Parco del Ticino. Accanto all'ospitalità c'è l'attività
+agricola: con il nome <strong>Frutticino</strong> coltiva da oltre dieci anni piccoli frutti, tra cui i mirtilli,
+ed è tra i produttori del marchio di qualità del Parco. La vendita avviene direttamente in azienda, dove da maggio
+i clienti comprano la frutta appena raccolta o la raccolgono da sé: l'azienda <strong>non fa consegne</strong>.</p>
+<p>Il progetto studia uno <strong>scenario ipotetico</strong>: supponiamo che l'azienda voglia aprire un nuovo
+canale di vendita, consegnando d'estate, due volte a settimana, i mirtilli appena raccolti a cinque clienti
+professionali nei comuni confinanti, con normali furgoni a noleggio senza frigorifero. Lo scenario è un'ipotesi
+dello studente, non un piano dell'azienda.</p>
+
+<h2 id="problema">2. Il problema</h2>
+<p><strong>Estate, tanto caldo e un'ora per consegnare 55 cassette di mirtilli appena raccolti a cinque clienti,
+con furgoni non refrigerati. Conviene un furgone grande o due furgoni piccoli?</strong> Dipende da cosa si vuole:
+contenere i costi o salvaguardare la qualità del prodotto.</p>
+<p>Nei piccoli frutti il preraffreddamento, cioè la rimozione del calore di campo, va fatto entro 1–2 ore dalla
+raccolta (Ministero dell'Agricoltura dell'Ontario). Senza frigorifero a bordo, ogni minuto passato nel furgone
+pesa sulla qualità. Il progetto adotta perciò un tempo massimo di consegna di 60 minuti dalla partenza, l'estremo
+inferiore di quella finestra: non è un vincolo ma un indicatore di servizio, perché i percorsi vengono scelti in
+base al tempo totale minimo, come chiede la traccia.</p>
+
+<h2 id="dati">3. Dati utilizzati</h2>
+<table>
+  <thead><tr><th>Dato</th><th>Tipo</th><th>Fonte o motivazione</th></tr></thead>
+  <tbody>
+    <tr><td>Azienda, prodotti, sede, assenza di consegne</td><td>Reale</td><td>Sito dell'azienda; elenco produttori Parco Ticino 2024; contatto del 03/11/2026</td></tr>
+    <tr><td>Comuni dei clienti e loro popolazione</td><td>Reale</td><td>ISTAT: matrice di contiguità 2025, popolazione al 1/1/2025</td></tr>
+    <tr><td>Distanze e tempi tra i comuni</td><td>Reale</td><td>Rilevazione su Google Maps del 03/11/2026</td></tr>
+    <tr><td>Prezzi di noleggio, carburante, autista; misure dei veicoli</td><td>Reale</td><td>Hertz, Mimit, Ministero del Lavoro, Ford, Fiat Professional (vedi Fonti)</td></tr>
+    <tr><td>Un cliente per comune; consegne due volte a settimana, d'estate</td><td>Ipotesi</td><td>Scenario di nuovo canale di vendita</td></tr>
+    <tr><td>Cassette per cliente</td><td>Ipotesi</td><td>55 cassette a giro, divise in proporzione agli abitanti</td></tr>
+    <tr><td>Tempo di scarico (10 minuti per cliente)</td><td>Ipotesi</td><td>Stima dello studente</td></tr>
+    <tr><td>Tempo massimo di consegna (60 minuti)</td><td>Ipotesi motivata</td><td>Preraffreddamento entro 1–2 ore dalla raccolta</td></tr>
+  </tbody>
+</table>
+
+<h3>Clienti e quantità di un giro</h3>
+<p>I cinque clienti sono ipotetici, uno per ciascun comune confinante scelto. Le 55 cassette di un giro si
+ripartiscono in proporzione alla popolazione residente, arrotondando con il metodo dei resti più grandi perché il
+totale resti esatto. Un furgone piccolo ne porta al massimo 50: nello scenario 2 servono entrambi i mezzi.
+Le capacità sono il numero di cassette da 60 × 40 × 24 cm che il vano di carico accoglie disposte a strati.</p>
+<table>
+  <thead><tr><th>Comune</th><th>Abitanti (ISTAT 1/1/2025)</th><th>Cassette</th></tr></thead>
+  <tbody>
+    <tr><td>Arsago Seprio</td><td>4.735</td><td>7</td></tr>
+    <tr><td>Casorate Sempione</td><td>5.596</td><td>9</td></tr>
+    <tr><td>Golasecca</td><td>2.635</td><td>4</td></tr>
+    <tr><td>Vergiate</td><td>8.646</td><td>13</td></tr>
+    <tr><td>Cardano al Campo</td><td>14.715</td><td>22</td></tr>
+    <tr><td><strong>Totale</strong></td><td></td><td><strong>55</strong></td></tr>
+  </tbody>
+</table>
+
+<h3>Mezzi e prezzi</h3>
+<table>
+  <thead><tr><th></th><th>Scenario 1: furgone grande</th><th>Scenario 2: furgone piccolo (×2)</th></tr></thead>
+  <tbody>
+    <tr><td>Modello</td><td>Ford Transit Custom 280S (o simile), Hertz gruppo C4</td><td>Fiat Doblò Cargo Maxi (o simile), Hertz gruppo A4</td></tr>
+    <tr><td>Capacità (cassette)</td><td>60</td><td>50</td></tr>
+    <tr><td>Noleggio giornaliero (listino Hertz)</td><td>74,81 €</td><td>51,52 €</td></tr>
+    <tr><td>Km inclusi al giorno</td><td>200</td><td>200</td></tr>
+    <tr><td>Consumo dichiarato (WLTP)</td><td>7,1 l/100 km</td><td>5,7 l/100 km</td></tr>
+  </tbody>
+</table>
+<p>Completano il quadro il prezzo del gasolio, 2,238 €/l (media nazionale Mimit, 03/11/2026), il costo orario
+dell'autista, 25,92 €/h (decreto del Ministero del Lavoro n. 135/2025, personale viaggiante, livello D2, tabella
+da gennaio 2026), e 10 minuti di scarico per cliente. Il noleggio è a giornata: il servizio è stagionale e si
+paga solo nei giorni di consegna.</p>
+
+<h3>Distanze e tempi</h3>
+<p>Le 30 tratte vengono da una rilevazione manuale su Google Maps, la mattina del 03/11/2026, accettando il primo
+percorso in auto proposto. Ciascuna è misurata nei due sensi, perché andata e ritorno possono differire: la
+matrice è asimmetrica. Nelle due matrici le righe indicano il comune di partenza, le colonne quello di arrivo.</p>
+<div class="scorri">
+<table>
+  <thead><tr><th>km</th><th>Somma L.</th><th>Arsago S.</th><th>Casorate S.</th><th>Golasecca</th><th>Vergiate</th><th>Cardano</th></tr></thead>
+  <tbody>
+    <tr><td>Somma Lombardo</td><td>–</td><td>4,8</td><td>5,8</td><td>6,4</td><td>6,7</td><td>12,5</td></tr>
+    <tr><td>Arsago Seprio</td><td>5,4</td><td>–</td><td>2,7</td><td>7,4</td><td>6,7</td><td>7,4</td></tr>
+    <tr><td>Casorate Sempione</td><td>5,9</td><td>3,1</td><td>–</td><td>8,4</td><td>8,5</td><td>4,8</td></tr>
+    <tr><td>Golasecca</td><td>6,3</td><td>7,0</td><td>8,9</td><td>–</td><td>4,8</td><td>14,0</td></tr>
+    <tr><td>Vergiate</td><td>6,8</td><td>6,9</td><td>9,1</td><td>6,9</td><td>–</td><td>18,5</td></tr>
+    <tr><td>Cardano al Campo</td><td>11,8</td><td>7,1</td><td>4,4</td><td>15,9</td><td>16,2</td><td>–</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th>minuti</th><th>Somma L.</th><th>Arsago S.</th><th>Casorate S.</th><th>Golasecca</th><th>Vergiate</th><th>Cardano</th></tr></thead>
+  <tbody>
+    <tr><td>Somma Lombardo</td><td>–</td><td>11</td><td>13</td><td>13</td><td>13</td><td>17</td></tr>
+    <tr><td>Arsago Seprio</td><td>12</td><td>–</td><td>7</td><td>16</td><td>13</td><td>13</td></tr>
+    <tr><td>Casorate Sempione</td><td>13</td><td>7</td><td>–</td><td>18</td><td>16</td><td>9</td></tr>
+    <tr><td>Golasecca</td><td>10</td><td>13</td><td>16</td><td>–</td><td>10</td><td>24</td></tr>
+    <tr><td>Vergiate</td><td>13</td><td>13</td><td>17</td><td>15</td><td>–</td><td>22</td></tr>
+    <tr><td>Cardano al Campo</td><td>14</td><td>12</td><td>8</td><td>22</td><td>21</td><td>–</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="percorsi">4. I percorsi migliori</h2>
+<p>Il problema è rappresentato come un grafo: i nodi sono il deposito e i clienti, gli archi orientati sono le
+strade tra due comuni, con i km e i minuti di percorrenza. Il programma prova <strong>tutte</strong> le soluzioni,
+per enumerazione completa, e tiene quella con il tempo totale minimo. Nello scenario 1 i cinque clienti ammettono
+120 ordini di visita. Nello scenario 2 i modi di ripartire i clienti tra i due furgoni e di ordinarli sono 480:
+48 vengono scartati perché un furgone supererebbe le 50 cassette, ne restano 432.</p>
+<figure>
+  <img src="img/grafo_scenario_1.svg" alt="Grafo del giro ottimo con un furgone grande">
+  <figcaption>Scenario 1: il quadrato nero è il deposito, i cerchi i clienti con le cassette, le frecce le tratte percorse con i km.</figcaption>
+</figure>
+<figure>
+  <img src="img/grafo_scenario_2.svg" alt="Grafo dei due giri ottimi con due furgoni piccoli">
+  <figcaption>Scenario 2: i due furgoni si dividono i clienti in due zone, a est e a nord del deposito.</figcaption>
+</figure>
+<table>
+  <thead><tr><th></th><th>Giro</th><th>km</th><th>minuti</th><th>cassette</th></tr></thead>
+  <tbody>
+    <tr><td>Un furgone grande</td><td>Somma Lombardo → Golasecca → Vergiate → Arsago Seprio → Casorate Sempione → Cardano al Campo → Somma Lombardo</td><td>37,4</td><td>116</td><td>55</td></tr>
+    <tr><td>Due furgoni piccoli</td><td>1: Somma Lombardo → Arsago Seprio → Casorate Sempione → Cardano al Campo → Somma Lombardo<br>2: Somma Lombardo → Golasecca → Vergiate → Somma Lombardo</td><td>42,1</td><td>127</td><td>55</td></tr>
+  </tbody>
+</table>
+
+<h2 id="tempi">5. Quando arrivano i mirtilli</h2>
+<p>Per il cliente la durata del giro conta poco: gli interessa dopo quanto tempo dalla partenza il furgone arriva
+da lui, perché per tutto quell'intervallo i mirtilli restano al caldo. Il primo cliente aspetta pochi minuti;
+l'ultimo deve aspettare tutte le tratte e tutti gli scarichi che vengono prima di lui.</p>
+<figure>
+  <img src="img/arrivi.svg" alt="Minuti dalla partenza alla consegna per ogni cliente nei due scenari">
+  <figcaption>La linea rossa è il tempo massimo di consegna: con un solo furgone gli ultimi clienti del giro la superano.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Cliente</th><th>Cassette</th><th>Scenario 1 (minuti)</th><th>Scenario 2 (minuti)</th></tr></thead>
+  <tbody>
+    <tr><td>Arsago Seprio</td><td>7</td><td>56</td><td>11</td></tr>
+    <tr><td>Casorate Sempione</td><td>9</td><td>73</td><td>28</td></tr>
+    <tr><td>Golasecca</td><td>4</td><td>13</td><td>13</td></tr>
+    <tr><td>Vergiate</td><td>13</td><td>33</td><td>33</td></tr>
+    <tr><td>Cardano al Campo</td><td>22</td><td>92</td><td>47</td></tr>
+    <tr><td><strong>Clienti entro 60 minuti</strong></td><td></td><td><strong>3 su 5</strong></td><td><strong>5 su 5</strong></td></tr>
+  </tbody>
+</table>
+<p>Con un solo furgone il programma ha esaminato tutti i 120 ordini di visita: in nessuno l'ultimo cliente riceve
+la merce prima di 92 minuti, quindi il limite dei 60 minuti non si può rispettare, qualunque sia l'ordine. Con due
+furgoni l'ultima consegna arriva dopo 47 minuti.</p>
+
+<h2 id="costi">6. Quanto costa un giro</h2>
+<p>Il confronto considera solo le tre voci di costo che cambiano tra i due scenari, a prezzi di listino: il
+noleggio a giornata (si paga per intero anche per pochi km, che restano comunque sotto i 200 inclusi), il
+carburante (km × consumo × prezzo del gasolio) e l'autista (ore del giro × costo orario; con due furgoni gli
+autisti sono due). Il listino Hertz non specifica se le tariffe comprendano l'IVA.</p>
+<figure>
+  <img src="img/costi.svg" alt="Costo di un giro per voce nei due scenari">
+  <figcaption>Rispetto allo scenario 1, lo scenario 2 spende un po' meno di carburante ma di più per noleggio e autisti.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Voce (€ per giro)</th><th>Scenario 1</th><th>Scenario 2</th></tr></thead>
+  <tbody>
+    <tr><td>Noleggio</td><td>74,81</td><td>103,04</td></tr>
+    <tr><td>Carburante</td><td>5,94</td><td>5,37</td></tr>
+    <tr><td>Autista</td><td>50,11</td><td>54,86</td></tr>
+    <tr><td><strong>Totale</strong></td><td><strong>130,86</strong></td><td><strong>163,27</strong></td></tr>
+  </tbody>
+</table>
+<p>La differenza nasce quasi tutta dal raddoppio di noleggi e autisti. Il carburante va in senso opposto: con due
+furgoni che partono dal deposito e ci tornano i km totali salgono da 37,4 a 42,1, ma il furgone piccolo consuma
+meno e la spesa scende di poco. Anche se il carburante non costasse nulla, lo scenario 2 costerebbe 157,90 €,
+sempre più dello scenario 1. In altre parole, con due furgoni si spendono 32,41 € in più a giro e l'ultimo
+cliente riceve i mirtilli dopo 47 minuti invece di 92: circa 0,72 € per ogni minuto guadagnato.</p>
+
+<h2 id="prezzi">7. E se cambiano i prezzi?</h2>
+<p>I prezzi di oggi possono cambiare, e un noleggiatore può fare uno sconto. Per questo il programma ripete il
+confronto facendo variare una tariffa di noleggio alla volta, tenendo fermi gli altri prezzi, e cerca il
+<strong>punto di pareggio</strong>: il valore per cui i due scenari costano esattamente lo stesso. Sotto quel
+valore conviene uno scenario, sopra l'altro. Ogni voce di costo è lineare nel proprio prezzo, quindi la
+differenza tra i due scenari è una retta e il pareggio si trova dove si annulla.</p>
+<table>
+  <thead><tr><th>Prezzo che varia</th><th>Valore attuale</th><th>Pareggio</th><th>Condizione di convenienza</th></tr></thead>
+  <tbody>
+    <tr><td>Noleggio del furgone piccolo</td><td>51,52 €/giorno</td><td>35,32 €/giorno</td><td>Lo scenario 2 conviene se la tariffa scende sotto 35,32 € (−31,4 %)</td></tr>
+    <tr><td>Noleggio del furgone grande</td><td>74,81 €/giorno</td><td>107,22 €/giorno</td><td>Lo scenario 2 conviene se la tariffa sale oltre 107,22 € (+43,3 %)</td></tr>
+  </tbody>
+</table>
+<figure>
+  <img src="img/sensibilita_veicolo_piccolo.svg" alt="Costo dei due scenari al variare del noleggio del furgone piccolo">
+  <figcaption>Il furgone piccolo compare due volte nello scenario 2: ogni euro di tariffa in più lo rincara di due euro.</figcaption>
+</figure>
+<figure>
+  <img src="img/sensibilita_veicolo_grande.svg" alt="Costo dei due scenari al variare del noleggio del furgone grande">
+  <figcaption>La linea dello scenario 2 è piatta: il furgone grande non lo riguarda.</figcaption>
+</figure>
+<p>Le condizioni di convenienza sono legate al noleggio. Il furgone piccolo dovrebbe scendere da 51,52 a 35,32 €
+al giorno: poiché i furgoni sono due, basta che ciascuno costi 16,20 € in meno, la metà della differenza. In
+alternativa il furgone grande dovrebbe salire da 74,81 a 107,22 €, assorbendo da solo l'intera differenza.
+Il costo dell'autista e il prezzo del gasolio, da soli, non cambiano la scelta: con due furgoni i minuti di lavoro
+sono di più, quindi un autista più caro allarga il divario; il gasolio pesa un po' meno nello scenario 2, ma la
+differenza è così piccola che il pareggio cadrebbe intorno a 129 €/l.</p>
+
+<h2 id="conclusioni">8. Conclusioni</h2>
+<table>
+  <thead><tr><th></th><th>Un furgone grande</th><th>Due furgoni piccoli</th></tr></thead>
+  <tbody>
+    <tr><td>Costo di un giro</td><td>130,86 €</td><td>163,27 €</td></tr>
+    <tr><td>Strada percorsa</td><td>37,4 km</td><td>42,1 km</td></tr>
+    <tr><td>Lavoro degli autisti</td><td>116 minuti</td><td>127 minuti</td></tr>
+    <tr><td>Clienti serviti entro 60 minuti</td><td>3 su 5</td><td>5 su 5</td></tr>
+  </tbody>
+</table>
+<p>Se si guarda soltanto al costo conviene il furgone grande, che fa risparmiare 32,41 € a ogni giro; la scelta si
+ribalta solo con un noleggio dei furgoni piccoli molto più basso o con un furgone grande molto più caro. Il quadro
+cambia quando entra in gioco la freschezza: d'estate, senza frigorifero, un furgone solo non riesce a servire
+tutti i clienti entro 60 minuti con nessun ordine di visita, due furgoni ci riescono. Per l'azienda la domanda
+diventa allora un'altra: vale la pena spendere 32,41 € in più a giro per consegnare a tutti in tempo?</p>
+<p>Il modello ha dei limiti. Clienti, quantità, tempo di scarico e tempo massimo di consegna sono ipotesi; i tempi
+di percorrenza riflettono il traffico del giorno della rilevazione; il listino Hertz non indica l'IVA e descrive
+i modelli come «o simile»; i prezzi variano uno alla volta. Con molti più clienti l'enumerazione completa non
+sarebbe più praticabile, perché il numero di ordini di visita cresce come il fattoriale del numero di clienti.</p>
+
+<h2 id="fonti">9. Fonti</h2>
+<ul>
+  <li>Azienda Sant'Anna, <a href="https://www.aziendasantanna.com/">sito web</a> e pagina <a href="https://www.aziendasantanna.com/frutticino/">Frutticino</a></li>
+  <li>Parco Ticino, <a href="https://turismo.parcoticino.it/wp-content/uploads/2024/01/Elenco-dei-Produttori.pdf">Elenco dei produttori 2024</a></li>
+  <li>ISTAT, <a href="https://demo.istat.it/app/?i=POS">popolazione residente al 1° gennaio 2025</a> e <a href="https://www.istat.it/notizia/matrici-di-contiguita-distanza-e-pendolarismo/">matrici di contiguità tra comuni</a></li>
+  <li>Mimit, <a href="https://www.mimit.gov.it/it/prezzi-carburanti-media-nazionale">prezzi medi dei carburanti</a></li>
+  <li>Ministero del Lavoro, <a href="https://www.lavoro.gov.it/temi-e-priorita-rapporti-di-lavoro-e-relazioni-industriali/focus/decreto-direttoriale-135-del-19">decreto direttoriale n. 135 del 19/12/2025</a> (costo medio orario, CCNL Logistica, tabella da gennaio 2026, pag. 13)</li>
+  <li>Hertz Italia, <a href="https://images.hertz.com/pdfs/itIT/IT_van_rates.pdf">tariffe giornaliere dei furgoni</a></li>
+  <li>Ford Italia, <a href="https://www.ford.it/content/dam/guxeu/it/documents/pricelists/cars/FT-Transit_Custom-2027MY_IT.pdf">brochure Transit Custom MY2027</a></li>
+  <li>Fiat Professional, <a href="https://www.media.stellantis.com/uploads/it/model-document/doblovan_40p_ita-638a29954cd70.pdf">brochure Nuovo Doblò, 08/2022</a> (pag. 17)</li>
+  <li>Ontario Ministry of Agriculture, Food and Agribusiness, <a href="https://www.ontario.ca/page/postharvest-handling-and-storage-berries">Postharvest handling and storage of berries</a></li>
+</ul>
+<p class="nota">Distanze: Google Maps, rilevazione manuale del 03/11/2026. L'elenco completo delle fonti, con data di consultazione, è nel rapporto.</p>
+
+<footer>
+  <a class="bottone" href="https://github.com/marchegg9494/pw23-ProjectWork">Codice e dati su GitHub</a>
+  <p>Ideato e realizzato da Marco Giani · Project Work PW 23, Università Telematica Pegaso, 2026</p>
+</footer>
+
+</body>
+</html>
