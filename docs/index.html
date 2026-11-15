@@ -29,8 +29,8 @@ di Somma Lombardo verso cinque clienti nei comuni confinanti.</p>
 <h2 id="contesto">1. Contesto</h2>
 <p><strong>Azienda Sant'Anna</strong> è un agriturismo di Somma Lombardo (Via Eugenio Villoresi 140), a pochi
 minuti dall'aeroporto di Malpensa e a ridosso del Parco del Ticino. Accanto all'ospitalità c'è l'attività
-agricola: con il nome <strong>Frutticino</strong> coltiva da oltre dieci anni piccoli frutti, tra cui i mirtilli,
-ed è tra i produttori del marchio di qualità del Parco. La vendita avviene direttamente in azienda, dove da maggio
+agricola: con il nome <strong>Frutticino</strong> produce da oltre dieci anni piccoli frutti, tra cui i mirtilli,
+oltre a ortaggi e uova, ed è tra i produttori del marchio di qualità del Parco. La vendita avviene direttamente in azienda, dove da maggio
 i clienti comprano la frutta appena raccolta o la raccolgono da sé: l'azienda <strong>non fa consegne</strong>.</p>
 <p>Il progetto studia uno <strong>scenario ipotetico</strong>: supponiamo che l'azienda voglia aprire un nuovo
 canale di vendita, consegnando d'estate, due volte a settimana, i mirtilli appena raccolti a cinque clienti
@@ -127,9 +127,11 @@ matrice è asimmetrica. Nelle due matrici le righe indicano il comune di partenz
 <h2 id="percorsi">4. I percorsi migliori</h2>
 <p>Il problema è rappresentato come un grafo: i nodi sono il deposito e i clienti, gli archi orientati sono le
 strade tra due comuni, con i km e i minuti di percorrenza. Il programma prova <strong>tutte</strong> le soluzioni,
-per enumerazione completa, e tiene quella con il tempo totale minimo. Nello scenario 1 i cinque clienti ammettono
-120 ordini di visita. Nello scenario 2 i modi di ripartire i clienti tra i due furgoni e di ordinarli sono 480:
-48 vengono scartati perché un furgone supererebbe le 50 cassette, ne restano 432.</p>
+per enumerazione completa, e tiene quella con il tempo totale minimo. Lo scenario 1, un solo furgone che visita
+tutti i clienti, è un problema del commesso viaggiatore (TSP): i cinque clienti ammettono 120 ordini di visita.
+Lo scenario 2, due furgoni di capacità limitata, è un problema di instradamento dei veicoli (VRP): i modi di
+ripartire i clienti tra i due furgoni e di ordinarli sono 480; 48 vengono scartati perché un furgone supererebbe
+le 50 cassette, ne restano 432.</p>
 <figure>
   <img src="img/grafo_scenario_1.svg" alt="Grafo del giro ottimo con un furgone grande">
   <figcaption>Scenario 1: il quadrato nero è il deposito, i cerchi i clienti con le cassette, le frecce le tratte percorse con i km.</figcaption>
@@ -142,7 +144,9 @@ per enumerazione completa, e tiene quella con il tempo totale minimo. Nello scen
   <thead><tr><th></th><th>Giro</th><th>km</th><th>minuti</th><th>cassette</th></tr></thead>
   <tbody>
     <tr><td>Un furgone grande</td><td>Somma Lombardo → Golasecca → Vergiate → Arsago Seprio → Casorate Sempione → Cardano al Campo → Somma Lombardo</td><td>37,4</td><td>116</td><td>55</td></tr>
-    <tr><td>Due furgoni piccoli</td><td>1: Somma Lombardo → Arsago Seprio → Casorate Sempione → Cardano al Campo → Somma Lombardo<br>2: Somma Lombardo → Golasecca → Vergiate → Somma Lombardo</td><td>42,1</td><td>127</td><td>55</td></tr>
+    <tr><td>Furgone piccolo 1</td><td>Somma Lombardo → Arsago Seprio → Casorate Sempione → Cardano al Campo → Somma Lombardo</td><td>24,1</td><td>71</td><td>38</td></tr>
+    <tr><td>Furgone piccolo 2</td><td>Somma Lombardo → Golasecca → Vergiate → Somma Lombardo</td><td>18,0</td><td>56</td><td>17</td></tr>
+    <tr><td><strong>Due furgoni piccoli, totale</strong></td><td></td><td><strong>42,1</strong></td><td><strong>127</strong></td><td><strong>55</strong></td></tr>
   </tbody>
 </table>
 
@@ -189,9 +193,8 @@ autisti sono due). Il listino Hertz non specifica se le tariffe comprendano l'IV
 </table>
 <p>La differenza nasce quasi tutta dal raddoppio di noleggi e autisti. Il carburante va in senso opposto: con due
 furgoni che partono dal deposito e ci tornano i km totali salgono da 37,4 a 42,1, ma il furgone piccolo consuma
-meno e la spesa scende di poco. Anche se il carburante non costasse nulla, lo scenario 2 costerebbe 157,90 €,
-sempre più dello scenario 1. In altre parole, con due furgoni si spendono 32,41 € in più a giro e l'ultimo
-cliente riceve i mirtilli dopo 47 minuti invece di 92: circa 0,72 € per ogni minuto guadagnato.</p>
+meno e la spesa scende di poco. In altre parole, con due furgoni si spendono 32,41 € in più a giro e l'ultimo
+cliente riceve i mirtilli dopo 47 minuti invece di 92.</p>
 
 <h2 id="prezzi">7. E se cambiano i prezzi?</h2>
 <p>I prezzi di oggi possono cambiare, e un noleggiatore può fare uno sconto. Per questo il programma ripete il
@@ -219,7 +222,7 @@ al giorno: poiché i furgoni sono due, basta che ciascuno costi 16,20 € in men
 alternativa il furgone grande dovrebbe salire da 74,81 a 107,22 €, assorbendo da solo l'intera differenza.
 Il costo dell'autista e il prezzo del gasolio, da soli, non cambiano la scelta: con due furgoni i minuti di lavoro
 sono di più, quindi un autista più caro allarga il divario; il gasolio pesa un po' meno nello scenario 2, ma la
-differenza è così piccola che il pareggio cadrebbe intorno a 129 €/l.</p>
+differenza è troppo piccola per ribaltare la scelta entro valori realistici.</p>
 
 <h2 id="conclusioni">8. Conclusioni</h2>
 <table>
