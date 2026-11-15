@@ -31,4 +31,11 @@ grafi e grafici in `docs/img/`.
 - `src/grafici.py`: grafi e grafici con matplotlib.
 - `src/main.py`: il programma da lanciare.
 
+- `docs/index.html`: pagina con risultati dello studio
+- `docs/style.css`: foglio di stile per index.html
+- `img/`: cartella in cui vengono salvati gli output generati da matplotlib 
+
+- `output/risultati.json`: risultati dell'esecuzione del programma
+
+
 Le fonti dei dati, con link e data di consultazione, sono nel rapporto.
