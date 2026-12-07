@@ -1,9 +1,10 @@
 """
-sensibilita.py – analisi di sensibilità sulle tariffe di noleggio.
+sensibilita.py – analisi di sensibilità sui prezzi unitari.
 
 Il confronto tra i due scenari viene ripetuto facendo variare un solo prezzo
-unitario alla volta (le tariffe elencate in parametri.json), mentre gli altri
-restano ai valori attuali. I percorsi non vengono ricalcolati: il prezzo
+unitario alla volta (quelli elencati in parametri.json: i due noleggi, il
+gasolio e il costo orario dell'autista), mentre gli altri restano ai valori
+attuali. I percorsi non vengono ricalcolati: il prezzo
 modifica il costo di un giro, non i km né i minuti.
 
 Per ogni prezzo p si calcola la differenza
@@ -16,6 +17,11 @@ una retta e bastano i suoi valori agli estremi dell'intervallo per trovare
 dove si annulla:
     p* = p_min - D(p_min) · (p_max - p_min) / (D(p_max) - D(p_min)).
 Esempio: D(20) = -10 e D(80) = +20 danno p* = 20 + 10 · 60 / 30 = 40.
+
+La stessa formula vale anche quando p* cade fuori dall'intervallo provato:
+in quel caso, dentro l'intervallo, conviene sempre lo stesso scenario, e p*
+dice quanto il prezzo dovrebbe cambiare per ribaltare il risultato (a volte
+un valore impossibile, per esempio negativo).
 """
 
 import copy   # mi serve copy.deepcopy per cambiare un prezzo su una copia, senza toccare i prezzi veri
@@ -64,6 +70,7 @@ def analizza_prezzo(tsp, vrp, prezzi, analisi):   # richiamata una volta per pre
         pareggio = None   # None: il grafico non disegna la linea del pareggio
     else:
         pareggio = round(da - d_min * (a - da) / (d_max - d_min), 2)   # la formula in cima al file; es. D(20) = -10, D(80) = +20: 20 + 10 · 60 / 30 = 40
+    nell_intervallo = pareggio is not None and da <= pareggio <= a   # True se le due rette si incrociano dentro il grafico; es. intervallo 20-80: 40 sì, 500 no
 
     attuale = leggi_prezzo(prezzi, nome)   # richiamo leggi_prezzo: il prezzo di listino di oggi
     conviene = "scenario 1" if differenza(tsp, vrp, prezzi, nome, attuale) < 0 else "scenario 2"   # quale costa meno con il prezzo di oggi
@@ -74,6 +81,7 @@ def analizza_prezzo(tsp, vrp, prezzi, analisi):   # richiamata una volta per pre
         "valore_attuale": attuale,
         "conviene_oggi": conviene,
         "pareggio": pareggio,
+        "pareggio_nell_intervallo": nell_intervallo,   # serve al grafico e alla stampa per dire se il pareggio si vede o no
         "serie": serie,
     }
 

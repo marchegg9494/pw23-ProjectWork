@@ -119,13 +119,17 @@ def disegna_sensibilita(analisi, file):   # richiamata da crea_disegni una volta
     ax.axvline(analisi["valore_attuale"], color=GRIGIO, ls=":", lw=2)   # linea punteggiata sul prezzo di oggi
     ax.text(analisi["valore_attuale"], ax.get_ylim()[1], " oggi", color=GRIGIO, va="top")   # get_ylim()[1] è il bordo alto: la scritta va in cima alla linea
     pareggio = analisi["pareggio"]
-    if pareggio is not None and x[0] <= pareggio <= x[-1]:   # la linea si disegna solo se il pareggio esiste e cade dentro il grafico
+    if analisi["pareggio_nell_intervallo"]:   # la linea si disegna solo se il pareggio cade dentro il grafico (calcolato in sensibilita.py)
         ax.axvline(pareggio, color="black", ls="--", lw=1.5)   # dove le due rette si incrociano
         ax.text(pareggio, ax.get_ylim()[0], " pareggio: " + virgola(pareggio, 2) + " " + analisi["unita"], va="bottom")   # in basso, per non coprire la scritta "oggi"
+    elif pareggio is not None:   # le rette non si incrociano nel grafico: lo scrivo, altrimenti chi guarda non sa dove sarebbe il pareggio
+        ax.text(0.5, 0.5, "nessun pareggio nell'intervallo\n(pareggio a " + virgola(pareggio, 2) + " " + analisi["unita"] + ")",
+                transform=ax.transAxes, ha="center", va="center", color=GRIGIO,   # transAxes: posizione in frazioni del riquadro (0,5 = al centro), qualunque sia la scala; al centro cade tra le due rette
+                bbox={"facecolor": "white", "edgecolor": "none"})   # sfondo bianco: la scritta resta leggibile anche sopra la linea "oggi"
     ax.set_xlabel(f"{analisi['descrizione']} ({analisi['unita']})")
     ax.set_ylabel("euro per giro")
     ax.grid(True, color="#e5e7eb")   # griglia chiara per leggere i valori a occhio
-    ax.legend(loc="upper left")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=2)   # legenda sotto il grafico, su due colonne: così non copre le rette né la scritta "oggi"
     ax.set_title(analisi["descrizione"], loc="left", fontweight="bold")
     salva(fig, file)
 
@@ -140,5 +144,5 @@ def crea_disegni(istanza, tsp, vrp, costi, sensibilita, cartella):   # richiamat
     disegna_costi(costi, os.path.join(cartella, "costi.svg"))
     disegna_arrivi(istanza, tsp["arrivi"], arrivi_scenario_2(vrp), os.path.join(cartella, "arrivi.svg"))   # richiamo arrivi_scenario_2 per avere i due furgoni insieme
     for analisi in sensibilita:   # un grafico per ogni prezzo fatto variare
-        nome = analisi["parametro"].split(".")[0]   # veicolo_piccolo, veicolo_grande
+        nome = analisi["parametro"].split(".")[0]   # la parte prima del punto: veicolo_piccolo, veicolo_grande; senza punto resta il nome intero, es. costo_orario_autista
         disegna_sensibilita(analisi, os.path.join(cartella, f"sensibilita_{nome}.svg"))

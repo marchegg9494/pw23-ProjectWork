@@ -93,6 +93,7 @@
       "valore_attuale": 51.52,
       "conviene_oggi": "scenario 1",
       "pareggio": 35.32,
+      "pareggio_nell_intervallo": true,
       "serie": [
         {
           "valore": 20,
@@ -258,6 +259,7 @@
       "valore_attuale": 74.81,
       "conviene_oggi": "scenario 1",
       "pareggio": 107.22,
+      "pareggio_nell_intervallo": true,
       "serie": [
         {
           "valore": 40,
@@ -413,6 +415,313 @@
           "valore": 160,
           "scenario_1": 216.05,
           "scenario_2": 163.27
+        }
+      ]
+    },
+    {
+      "parametro": "prezzo_gasolio_eur_l",
+      "descrizione": "Prezzo del gasolio",
+      "unita": "€/l",
+      "valore_attuale": 2.238,
+      "conviene_oggi": "scenario 1",
+      "pareggio": 128.99,
+      "pareggio_nell_intervallo": false,
+      "serie": [
+        {
+          "valore": 1.5,
+          "scenario_1": 128.91,
+          "scenario_2": 161.5
+        },
+        {
+          "valore": 1.55,
+          "scenario_1": 129.04,
+          "scenario_2": 161.62
+        },
+        {
+          "valore": 1.6,
+          "scenario_1": 129.17,
+          "scenario_2": 161.74
+        },
+        {
+          "valore": 1.65,
+          "scenario_1": 129.3,
+          "scenario_2": 161.86
+        },
+        {
+          "valore": 1.7,
+          "scenario_1": 129.44,
+          "scenario_2": 161.98
+        },
+        {
+          "valore": 1.75,
+          "scenario_1": 129.57,
+          "scenario_2": 162.1
+        },
+        {
+          "valore": 1.8,
+          "scenario_1": 129.7,
+          "scenario_2": 162.22
+        },
+        {
+          "valore": 1.85,
+          "scenario_1": 129.83,
+          "scenario_2": 162.34
+        },
+        {
+          "valore": 1.9,
+          "scenario_1": 129.97,
+          "scenario_2": 162.46
+        },
+        {
+          "valore": 1.95,
+          "scenario_1": 130.1,
+          "scenario_2": 162.58
+        },
+        {
+          "valore": 2.0,
+          "scenario_1": 130.23,
+          "scenario_2": 162.7
+        },
+        {
+          "valore": 2.05,
+          "scenario_1": 130.37,
+          "scenario_2": 162.82
+        },
+        {
+          "valore": 2.1,
+          "scenario_1": 130.5,
+          "scenario_2": 162.94
+        },
+        {
+          "valore": 2.15,
+          "scenario_1": 130.63,
+          "scenario_2": 163.06
+        },
+        {
+          "valore": 2.2,
+          "scenario_1": 130.76,
+          "scenario_2": 163.18
+        },
+        {
+          "valore": 2.25,
+          "scenario_1": 130.9,
+          "scenario_2": 163.3
+        },
+        {
+          "valore": 2.3,
+          "scenario_1": 131.03,
+          "scenario_2": 163.42
+        },
+        {
+          "valore": 2.35,
+          "scenario_1": 131.16,
+          "scenario_2": 163.54
+        },
+        {
+          "valore": 2.4,
+          "scenario_1": 131.29,
+          "scenario_2": 163.66
+        },
+        {
+          "valore": 2.45,
+          "scenario_1": 131.43,
+          "scenario_2": 163.78
+        },
+        {
+          "valore": 2.5,
+          "scenario_1": 131.56,
+          "scenario_2": 163.9
+        },
+        {
+          "valore": 2.55,
+          "scenario_1": 131.69,
+          "scenario_2": 164.02
+        },
+        {
+          "valore": 2.6,
+          "scenario_1": 131.83,
+          "scenario_2": 164.14
+        },
+        {
+          "valore": 2.65,
+          "scenario_1": 131.96,
+          "scenario_2": 164.26
+        },
+        {
+          "valore": 2.7,
+          "scenario_1": 132.09,
+          "scenario_2": 164.38
+        },
+        {
+          "valore": 2.75,
+          "scenario_1": 132.22,
+          "scenario_2": 164.5
+        },
+        {
+          "valore": 2.8,
+          "scenario_1": 132.36,
+          "scenario_2": 164.62
+        },
+        {
+          "valore": 2.85,
+          "scenario_1": 132.49,
+          "scenario_2": 164.74
+        },
+        {
+          "valore": 2.9,
+          "scenario_1": 132.62,
+          "scenario_2": 164.86
+        },
+        {
+          "valore": 2.95,
+          "scenario_1": 132.76,
+          "scenario_2": 164.98
+        },
+        {
+          "valore": 3.0,
+          "scenario_1": 132.89,
+          "scenario_2": 165.1
+        }
+      ]
+    },
+    {
+      "parametro": "costo_orario_autista",
+      "descrizione": "Costo orario dell'autista",
+      "unita": "€/h",
+      "valore_attuale": 25.92,
+      "conviene_oggi": "scenario 1",
+      "pareggio": -150.86,
+      "pareggio_nell_intervallo": false,
+      "serie": [
+        {
+          "valore": 15,
+          "scenario_1": 109.75,
+          "scenario_2": 140.16
+        },
+        {
+          "valore": 16,
+          "scenario_1": 111.69,
+          "scenario_2": 142.28
+        },
+        {
+          "valore": 17,
+          "scenario_1": 113.62,
+          "scenario_2": 144.39
+        },
+        {
+          "valore": 18,
+          "scenario_1": 115.55,
+          "scenario_2": 146.51
+        },
+        {
+          "valore": 19,
+          "scenario_1": 117.49,
+          "scenario_2": 148.63
+        },
+        {
+          "valore": 20,
+          "scenario_1": 119.42,
+          "scenario_2": 150.74
+        },
+        {
+          "valore": 21,
+          "scenario_1": 121.35,
+          "scenario_2": 152.86
+        },
+        {
+          "valore": 22,
+          "scenario_1": 123.29,
+          "scenario_2": 154.98
+        },
+        {
+          "valore": 23,
+          "scenario_1": 125.22,
+          "scenario_2": 157.09
+        },
+        {
+          "valore": 24,
+          "scenario_1": 127.15,
+          "scenario_2": 159.21
+        },
+        {
+          "valore": 25,
+          "scenario_1": 129.09,
+          "scenario_2": 161.33
+        },
+        {
+          "valore": 26,
+          "scenario_1": 131.02,
+          "scenario_2": 163.44
+        },
+        {
+          "valore": 27,
+          "scenario_1": 132.95,
+          "scenario_2": 165.56
+        },
+        {
+          "valore": 28,
+          "scenario_1": 134.89,
+          "scenario_2": 167.68
+        },
+        {
+          "valore": 29,
+          "scenario_1": 136.82,
+          "scenario_2": 169.79
+        },
+        {
+          "valore": 30,
+          "scenario_1": 138.75,
+          "scenario_2": 171.91
+        },
+        {
+          "valore": 31,
+          "scenario_1": 140.69,
+          "scenario_2": 174.03
+        },
+        {
+          "valore": 32,
+          "scenario_1": 142.62,
+          "scenario_2": 176.14
+        },
+        {
+          "valore": 33,
+          "scenario_1": 144.55,
+          "scenario_2": 178.26
+        },
+        {
+          "valore": 34,
+          "scenario_1": 146.49,
+          "scenario_2": 180.38
+        },
+        {
+          "valore": 35,
+          "scenario_1": 148.42,
+          "scenario_2": 182.49
+        },
+        {
+          "valore": 36,
+          "scenario_1": 150.35,
+          "scenario_2": 184.61
+        },
+        {
+          "valore": 37,
+          "scenario_1": 152.29,
+          "scenario_2": 186.73
+        },
+        {
+          "valore": 38,
+          "scenario_1": 154.22,
+          "scenario_2": 188.84
+        },
+        {
+          "valore": 39,
+          "scenario_1": 156.15,
+          "scenario_2": 190.96
+        },
+        {
+          "valore": 40,
+          "scenario_1": 158.09,
+          "scenario_2": 193.08
         }
       ]
     }

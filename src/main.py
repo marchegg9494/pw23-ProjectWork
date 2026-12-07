@@ -2,9 +2,9 @@
 main.py – punto di avvio. Dalla cartella del progetto: python3 src/main.py
 
 Legge e controlla i dati, risolve i due scenari, calcola i costi di un giro
-e l'analisi di sensibilità sui prezzi di noleggio; poi stampa un riepilogo,
-salva i risultati in output/risultati.json e disegna grafi e grafici in
-docs/img.
+e l'analisi di sensibilità sui prezzi unitari (noleggi, gasolio, autista);
+poi stampa un riepilogo, salva i risultati in output/risultati.json e
+disegna grafi e grafici in docs/img.
 """
 
 import json   # per salvare i risultati in un file
@@ -63,11 +63,12 @@ def stampa(istanza, tsp, vrp, costi, sensibilita):
     print(f"   lo scenario {'1' if differenza > 0 else '2'} costa {abs(differenza):.2f} euro in meno a giro")
     print()
 
-    # Sensibilità: prezzo di oggi e punto di pareggio di ogni tariffa
+    # Sensibilità: prezzo di oggi e punto di pareggio di ogni prezzo
     print("ANALISI DI SENSIBILITÀ")
     for a in sensibilita:
+        nota = "" if a["pareggio_nell_intervallo"] else " (fuori dall'intervallo provato)"   # es. un gasolio a 100 euro al litro non è realistico
         print(f"   {a['descrizione']}: oggi {a['valore_attuale']} {a['unita']}, conviene lo {a['conviene_oggi']}; "
-              f"pareggio a {a['pareggio']} {a['unita']}")
+              f"pareggio a {a['pareggio']} {a['unita']}{nota}")
     print()
 
 

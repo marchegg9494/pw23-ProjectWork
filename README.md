@@ -27,7 +27,7 @@ grafi e grafici in `docs/img/`.
 - `src/tsp.py`: scenario 1, un furgone grande: tutti i 120 ordini di visita.
 - `src/vrp.py`: scenario 2, due furgoni piccoli: tutte le 480 ripartizioni con vincolo di capacità.
 - `src/costi.py`: costo di un giro per voce (noleggio, carburante, autista).
-- `src/sensibilita.py`: confronto al variare delle tariffe di noleggio e punti di pareggio.
+- `src/sensibilita.py`: confronto al variare di un prezzo alla volta (i due noleggi, il gasolio, il costo orario dell'autista) e punti di pareggio.
 - `src/grafici.py`: grafi e grafici con matplotlib.
 - `src/main.py`: il programma da lanciare.
 

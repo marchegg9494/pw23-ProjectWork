@@ -36,6 +36,22 @@
       "da": 40,
       "a": 160,
       "passo": 4
+    },
+    {
+      "parametro": "prezzo_gasolio_eur_l",
+      "descrizione": "Prezzo del gasolio",
+      "unita": "€/l",
+      "da": 1.5,
+      "a": 3.0,
+      "passo": 0.05
+    },
+    {
+      "parametro": "costo_orario_autista",
+      "descrizione": "Costo orario dell'autista",
+      "unita": "€/h",
+      "da": 15,
+      "a": 40,
+      "passo": 1
     }
   ]
 }
