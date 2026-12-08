@@ -11,11 +11,13 @@ numeri, tabelle e grafici vengono dagli stessi calcoli e restano allineati.
 """
 
 import html   # html.escape protegge i caratteri speciali (<, >, &) dei testi che arrivano dai file di dati
+import json   # json.dumps scrive i dati dei giri in una forma che il JavaScript della pagina legge così com'è
 import os   # per comporre i percorsi del modello e della pagina
 from string import Template   # sostituisce i segnaposti $nome di un testo con i valori di un dizionario
 
 from grafici import virgola   # la stessa funzione dei grafici: numeri con la virgola, es. 4.8 diventa "4,8"
 from percorsi import descrivi_giro   # la stessa descrizione dei giri usata nella stampa a terminale
+from sensibilita import leggi_prezzo   # il prezzo di oggi a partire dal nome scritto in parametri.json
 from vrp import arrivi_scenario_2   # gli arrivi dei due furgoni piccoli in un solo dizionario
 
 MODELLO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "modello_pagina.html")   # il modello sta accanto a questo file, in src/
@@ -62,6 +64,32 @@ def condizione(analisi):   # la frase della colonna "Condizione di convenienza":
     return f"Lo {altro} conviene se il prezzo {verso} {virgola(p, 2)} {unita} ({'+' if variazione > 0 else ''}{virgola(variazione)} %)"
 
 
+def cursori(istanza):   # un cursore per ogni prezzo elencato in parametri.json, già fermo sul prezzo di oggi
+    blocchi = []
+    for analisi in istanza["sensibilita"]:   # stessi prezzi e stessi intervalli dei grafici di sensibilità
+        nome = analisi["parametro"].split(".")[0]   # es. "veicolo_piccolo": diventa l'id del cursore, che script.js cerca per nome
+        oggi = leggi_prezzo(istanza["prezzi"], analisi["parametro"])
+        decimali = 3 if oggi < 10 else 2   # il gasolio si muove al millesimo, gli altri prezzi al centesimo
+        blocchi.append(
+            f'  <div class="prezzo">\n'
+            f'    <label for="{nome}">{testo(analisi["descrizione"])}</label>\n'
+            f'    <output id="valore_{nome}">{virgola(oggi, decimali)} {analisi["unita"]}</output>\n'   # il valore scritto accanto al cursore
+            f'    <input type="range" id="{nome}" min="{analisi["da"]}" max="{analisi["a"]}" step="{10 ** -decimali}" '   # es. 10 ** -2 = 0.01
+            f'value="{oggi}" data-decimali="{decimali}" data-unita="{analisi["unita"]}">\n'   # data-: informazioni in più che script.js legge dal cursore
+            f'  </div>')
+    return "\n".join(blocchi)
+
+
+def dati_giri(tsp, vrp, prezzi):   # i numeri dei due scenari che servono al JavaScript per rifare il conto con altri prezzi
+    giri = [
+        {"furgoni": 1, "km": tsp["km"], "minuti": tsp["minuti"],
+         "consumo": prezzi["veicolo_grande"]["consumo_l_100km"], "noleggio": "veicolo_grande"},
+        {"furgoni": len(vrp["veicoli"]), "km": vrp["km"], "minuti": vrp["minuti_totali"],   # i due furgoni piccoli consumano uguale: bastano i km e i minuti totali
+         "consumo": prezzi["veicolo_piccolo"]["consumo_l_100km"], "noleggio": "veicolo_piccolo"},   # "noleggio": l'id del cursore con la tariffa di quel furgone
+    ]
+    return json.dumps(giri)   # es. [{"furgoni": 1, "km": 30.0, ...}]: è già scritto come un elenco JavaScript
+
+
 def tabelle(istanza, tsp, vrp, costi, sensibilita):   # le righe delle tabelle: tante quanti sono i dati
     nodi, clienti = istanza["nodi"], istanza["clienti"]
     arrivi_2 = arrivi_scenario_2(vrp)
@@ -85,6 +113,7 @@ def tabelle(istanza, tsp, vrp, costi, sensibilita):   # le righe delle tabelle: 
         "righe_pareggi": righe([[testo(a["descrizione"]), f"{virgola(a['valore_attuale'], 3 if a['valore_attuale'] < 10 else 2)} {a['unita']}",   # il gasolio ha tre decimali
                                  f"{virgola(a['pareggio'], 2)} {a['unita']}" if a["pareggio"] is not None else "–", condizione(a)]
                                 for a in sensibilita]),
+        "cursori": cursori(istanza),
     }
 
 
@@ -112,6 +141,8 @@ def valori(istanza, tsp, vrp, costi, sensibilita):   # i singoli numeri citati n
         "scarto_noleggio": con_segno(s2["noleggio"] - s1["noleggio"]), "scarto_autista": con_segno(s2["autista"] - s1["autista"]),
         "scarto_carburante": con_segno(s2["carburante"] - s1["carburante"]),
         "scarto_totale": f"{virgola(abs(scarto), 2)} € {'in più' if scarto > 0 else 'in meno'}",
+        "vincitore": "1" if scarto > 0 else "2",   # lo scenario che costa meno con i prezzi di oggi
+        "dati_giri": dati_giri(tsp, vrp, prezzi),
     }
     for a in sensibilita:   # per ogni prezzo analizzato, il valore di oggi e il pareggio: es. $pareggio_veicolo_piccolo
         nome = a["parametro"].split(".")[0]   # la parte prima del punto, come i nomi dei file dei grafici

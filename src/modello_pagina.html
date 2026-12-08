@@ -213,6 +213,24 @@ soli, non cambiano la scelta: con due furgoni i minuti di lavoro sono di più, q
 divario (il pareggio sarebbe a $pareggio_costo_orario_autista €/h, un valore impossibile); il gasolio pesa un po' meno
 nello scenario 2, ma la differenza è così piccola che il pareggio cadrebbe a $pareggio_prezzo_gasolio_eur_l €/l.</p>
 
+<h3>Prova con altri prezzi</h3>
+<p>Con i cursori si possono provare altri prezzi, anche tutti e quattro insieme. La pagina rifà il conto con le
+stesse formule del programma e con i km e i minuti dei giri migliori, che non dipendono dai prezzi: ai valori di
+oggi i totali coincidono con la tabella dei costi.</p>
+<div class="calcolatore">
+$cursori
+  <div class="scenario"><span>Scenario 1 – un furgone grande</span><span class="totale" id="totale_1">$totale_1 €</span></div>
+  <div class="barra" id="barra_1"><div class="noleggio"></div><div class="carburante"></div><div class="autista"></div></div>
+  <div class="scenario"><span>Scenario 2 – due furgoni piccoli</span><span class="totale" id="totale_2">$totale_2 €</span></div>
+  <div class="barra" id="barra_2"><div class="noleggio"></div><div class="carburante"></div><div class="autista"></div></div>
+  <p class="legenda"><span class="noleggio">Noleggio</span> <span class="carburante">Carburante</span> <span class="autista">Autista</span></p>
+  <p id="esito">Conviene lo <strong>scenario <span id="vincitore">$vincitore</span></strong>: costa <strong id="scarto">$differenza €</strong> in meno a giro.</p>
+</div>
+<script>
+  // Dati dei due giri, scritti da src/pagina.py: il calcolo con altri prezzi è in script.js
+  const GIRI = $dati_giri;
+</script>
+
 <h2 id="conclusioni">8. Conclusioni</h2>
 <table>
   <thead><tr><th></th><th>Un furgone grande</th><th>Due furgoni piccoli</th></tr></thead>
