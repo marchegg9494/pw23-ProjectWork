@@ -13,8 +13,17 @@ Serve Python 3 con matplotlib (`pip install -r requirements.txt`). Dalla cartell
 python3 src/main.py
 ```
 
-Il programma stampa i risultati, li salva in `output/risultati.json` e disegna
-grafi e grafici in `docs/img/`.
+Il programma stampa i risultati, li salva in `output/risultati.json`, disegna
+grafi e grafici in `docs/img/` e scrive la pagina `docs/index.html`.
+
+## Pagina dei risultati
+
+Online: https://marchegg9494.github.io/pw23-ProjectWork/
+
+In locale basta aprire `docs/index.html` nel browser (non serve eseguire il programma: la pagina e le
+immagini sono già nel repository). La pagina non va modificata a mano: il testo sta nel modello
+`src/modello_pagina.html`, dove al posto dei numeri ci sono i segnaposti (`$nome`) che `src/pagina.py`
+riempie con i risultati a ogni esecuzione di `main.py`.
 
 ## Struttura
 
@@ -29,11 +38,12 @@ grafi e grafici in `docs/img/`.
 - `src/costi.py`: costo di un giro per voce (noleggio, carburante, autista).
 - `src/sensibilita.py`: confronto al variare di un prezzo alla volta (i due noleggi, il gasolio, il costo orario dell'autista) e punti di pareggio.
 - `src/grafici.py`: grafi e grafici con matplotlib.
+- `src/pagina.py`: scrive `docs/index.html` inserendo i risultati nel modello `src/modello_pagina.html`.
 - `src/main.py`: il programma da lanciare.
 
-- `docs/index.html`: pagina con risultati dello studio
+- `docs/index.html`: pagina con i risultati dello studio, scritta dal programma
 - `docs/style.css`: foglio di stile per index.html
-- `img/`: cartella in cui vengono salvati gli output generati da matplotlib 
+- `docs/img/`: cartella in cui vengono salvati i grafici generati da matplotlib
 
 - `output/risultati.json`: risultati dell'esecuzione del programma
 
