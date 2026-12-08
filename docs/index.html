@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Pagina scritta da src/pagina.py a partire dal modello src/modello_pagina.html: le modifiche vanno fatte nel modello. -->
 <html lang="it">
 <head>
   <meta charset="utf-8">
@@ -25,6 +26,8 @@
 <p class="sottotitolo">Pianificazione e confronto economico delle consegne di mirtilli di un'azienda agricola
 di Somma Lombardo verso cinque clienti nei comuni confinanti.</p>
 <p class="autore">Marco Giani · Project Work PW 23 · Università Telematica Pegaso, Informatica per le Aziende Digitali (L-31)</p>
+<p class="nota">Questa pagina è scritta dal programma Python del progetto: numeri e tabelle vengono dagli stessi
+calcoli dei grafici e si aggiornano insieme a ogni esecuzione.</p>
 
 <h2 id="contesto">1. Contesto</h2>
 <p><strong>Azienda Sant'Anna</strong> è un agriturismo di Somma Lombardo (Via Eugenio Villoresi 140), a pochi
@@ -38,8 +41,8 @@ professionali nei comuni confinanti, con normali furgoni a noleggio senza frigor
 dello studente, non un piano dell'azienda.</p>
 
 <h2 id="problema">2. Il problema</h2>
-<p><strong>Estate, tanto caldo e un'ora per consegnare 55 cassette di mirtilli appena raccolti a cinque clienti,
-con furgoni non refrigerati. Conviene un furgone grande o due furgoni piccoli?</strong> Dipende da cosa si vuole:
+<p><strong>Estate, tanto caldo e 60 minuti per consegnare 55 cassette di mirtilli appena raccolti a cinque
+clienti, con furgoni non refrigerati. Conviene un furgone grande o due furgoni piccoli?</strong> Dipende da cosa si vuole:
 contenere i costi o salvaguardare la qualità del prodotto.</p>
 <p>Nei piccoli frutti il preraffreddamento, cioè la rimozione del calore di campo, va fatto entro 1–2 ore dalla
 raccolta (Ministero dell'Agricoltura dell'Ontario). Senza frigorifero a bordo, ogni minuto passato nel furgone
@@ -130,15 +133,15 @@ strade tra due comuni, con i km e i minuti di percorrenza. Il programma prova <s
 per enumerazione completa, e tiene quella con il tempo totale minimo. Lo scenario 1, un solo furgone che visita
 tutti i clienti, è un problema del commesso viaggiatore (TSP): i cinque clienti ammettono 120 ordini di visita.
 Lo scenario 2, due furgoni di capacità limitata, è un problema di instradamento dei veicoli (VRP): i modi di
-ripartire i clienti tra i due furgoni e di ordinarli sono 480; 48 vengono scartati perché un furgone supererebbe
-le 50 cassette, ne restano 432.</p>
+ripartire i clienti tra i due furgoni e di ordinarli sono 480; 48 vengono scartati perché un furgone
+supererebbe le 50 cassette, ne restano 432.</p>
 <figure>
   <img src="img/grafo_scenario_1.svg" alt="Grafo del giro ottimo con un furgone grande">
-  <figcaption>Scenario 1: il quadrato nero è il deposito, i cerchi i clienti con le cassette, le frecce le tratte percorse con i km.</figcaption>
+  <figcaption>Scenario 1: il quadrato nero è il deposito, i cerchi i clienti con le cassette, le frecce le tratte percorse, con i km.</figcaption>
 </figure>
 <figure>
   <img src="img/grafo_scenario_2.svg" alt="Grafo dei due giri ottimi con due furgoni piccoli">
-  <figcaption>Scenario 2: i due furgoni si dividono i clienti in due zone, a est e a nord del deposito.</figcaption>
+  <figcaption>Scenario 2: i due furgoni si dividono i clienti in due zone, a sud-est e a nord-ovest del deposito.</figcaption>
 </figure>
 <table>
   <thead><tr><th></th><th>Giro</th><th>km</th><th>minuti</th><th>cassette</th></tr></thead>
@@ -170,14 +173,16 @@ l'ultimo deve aspettare tutte le tratte e tutti gli scarichi che vengono prima d
   </tbody>
 </table>
 <p>Con un solo furgone il programma ha esaminato tutti i 120 ordini di visita: in nessuno l'ultimo cliente riceve
-la merce prima di 92 minuti, quindi il limite dei 60 minuti non si può rispettare, qualunque sia l'ordine. Con due
-furgoni l'ultima consegna arriva dopo 47 minuti.</p>
+la merce prima di 92 minuti, quindi il limite dei 60 minuti non si può rispettare, qualunque sia
+l'ordine. Con due furgoni l'ultima consegna
+arriva dopo 47 minuti.</p>
 
 <h2 id="costi">6. Quanto costa un giro</h2>
 <p>Il confronto considera solo le tre voci di costo che cambiano tra i due scenari, a prezzi di listino: il
 noleggio a giornata (si paga per intero anche per pochi km, che restano comunque sotto i 200 inclusi), il
 carburante (km × consumo × prezzo del gasolio) e l'autista (ore del giro × costo orario; con due furgoni gli
-autisti sono due). Il listino Hertz non specifica se le tariffe comprendano l'IVA.</p>
+autisti sono due e si pagano i minuti di entrambi i giri). Il listino Hertz non specifica se le tariffe
+comprendano l'IVA.</p>
 <figure>
   <img src="img/costi.svg" alt="Costo di un giro per voce nei due scenari">
   <figcaption>Rispetto allo scenario 1, lo scenario 2 spende un po' meno di carburante ma di più per noleggio e autisti.</figcaption>
@@ -191,22 +196,24 @@ autisti sono due). Il listino Hertz non specifica se le tariffe comprendano l'IV
     <tr><td><strong>Totale</strong></td><td><strong>130,86</strong></td><td><strong>163,27</strong></td></tr>
   </tbody>
 </table>
-<p>La differenza nasce quasi tutta dal raddoppio di noleggi e autisti. Il carburante va in senso opposto: con due
-furgoni che partono dal deposito e ci tornano i km totali salgono da 37,4 a 42,1, ma il furgone piccolo consuma
-meno e la spesa scende di poco. In altre parole, con due furgoni si spendono 32,41 € in più a giro e l'ultimo
-cliente riceve i mirtilli dopo 47 minuti invece di 92.</p>
+<p>Rispetto allo scenario 1, lo scenario 2 cambia così: noleggio +28,23 € (il secondo furgone), autisti
++4,75 € (si pagano 127 minuti di lavoro invece di 116), carburante -0,57 € (i km
+passano da 37,4 a 42,1, ma il furgone piccolo consuma meno). In altre parole, con due furgoni si spendono
+32,41 € in più a giro e l'ultimo cliente riceve i mirtilli dopo 47 minuti invece di 92.</p>
 
 <h2 id="prezzi">7. E se cambiano i prezzi?</h2>
 <p>I prezzi di oggi possono cambiare, e un noleggiatore può fare uno sconto. Per questo il programma ripete il
-confronto facendo variare una tariffa di noleggio alla volta, tenendo fermi gli altri prezzi, e cerca il
-<strong>punto di pareggio</strong>: il valore per cui i due scenari costano esattamente lo stesso. Sotto quel
-valore conviene uno scenario, sopra l'altro. Ogni voce di costo è lineare nel proprio prezzo, quindi la
-differenza tra i due scenari è una retta e il pareggio si trova dove si annulla.</p>
+confronto facendo variare un prezzo alla volta (i due noleggi, il gasolio e il costo orario dell'autista), tenendo
+fermi gli altri, e cerca il <strong>punto di pareggio</strong>: il valore per cui i due scenari costano esattamente
+lo stesso. Sotto quel valore conviene uno scenario, sopra l'altro. Ogni voce di costo è lineare nel proprio prezzo,
+quindi la differenza tra i due scenari è una retta e il pareggio si trova dove si annulla.</p>
 <table>
   <thead><tr><th>Prezzo che varia</th><th>Valore attuale</th><th>Pareggio</th><th>Condizione di convenienza</th></tr></thead>
   <tbody>
-    <tr><td>Noleggio del furgone piccolo</td><td>51,52 €/giorno</td><td>35,32 €/giorno</td><td>Lo scenario 2 conviene se la tariffa scende sotto 35,32 € (−31,4 %)</td></tr>
-    <tr><td>Noleggio del furgone grande</td><td>74,81 €/giorno</td><td>107,22 €/giorno</td><td>Lo scenario 2 conviene se la tariffa sale oltre 107,22 € (+43,3 %)</td></tr>
+    <tr><td>Noleggio giornaliero del furgone piccolo</td><td>51,52 €/giorno</td><td>35,32 €/giorno</td><td>Lo scenario 2 conviene se il prezzo scende sotto 35,32 €/giorno (-31,4 %)</td></tr>
+    <tr><td>Noleggio giornaliero del furgone grande</td><td>74,81 €/giorno</td><td>107,22 €/giorno</td><td>Lo scenario 2 conviene se il prezzo sale oltre 107,22 €/giorno (+43,3 %)</td></tr>
+    <tr><td>Prezzo del gasolio</td><td>2,238 €/l</td><td>128,99 €/l</td><td>Lo scenario 2 converrebbe solo se il prezzo salisse oltre 128,99 €/l, valore irrealistico</td></tr>
+    <tr><td>Costo orario dell'autista</td><td>25,92 €/h</td><td>-150,86 €/h</td><td>Nessun pareggio con prezzi positivi: conviene sempre lo scenario 1</td></tr>
   </tbody>
 </table>
 <figure>
@@ -217,12 +224,21 @@ differenza tra i due scenari è una retta e il pareggio si trova dove si annulla
   <img src="img/sensibilita_veicolo_grande.svg" alt="Costo dei due scenari al variare del noleggio del furgone grande">
   <figcaption>La linea dello scenario 2 è piatta: il furgone grande non lo riguarda.</figcaption>
 </figure>
-<p>Le condizioni di convenienza sono legate al noleggio. Il furgone piccolo dovrebbe scendere da 51,52 a 35,32 €
-al giorno: poiché i furgoni sono due, basta che ciascuno costi 16,20 € in meno, la metà della differenza. In
-alternativa il furgone grande dovrebbe salire da 74,81 a 107,22 €, assorbendo da solo l'intera differenza.
-Il costo dell'autista e il prezzo del gasolio, da soli, non cambiano la scelta: con due furgoni i minuti di lavoro
-sono di più, quindi un autista più caro allarga il divario; il gasolio pesa un po' meno nello scenario 2, ma la
-differenza è troppo piccola per ribaltare la scelta entro valori realistici.</p>
+<figure>
+  <img src="img/sensibilita_prezzo_gasolio_eur_l.svg" alt="Costo dei due scenari al variare del prezzo del gasolio">
+  <figcaption>Il carburante è la voce più piccola di un giro di pochi km: le due rette salgono quasi parallele.</figcaption>
+</figure>
+<figure>
+  <img src="img/sensibilita_costo_orario_autista.svg" alt="Costo dei due scenari al variare del costo orario dell'autista">
+  <figcaption>Le rette salgono con pendenze diverse perché i minuti di lavoro pagati nei due scenari sono diversi.</figcaption>
+</figure>
+<p>Entro valori realistici solo il noleggio può cambiare la scelta. Il furgone piccolo dovrebbe scendere da
+51,52 a 35,32 € al giorno: poiché i furgoni sono due, basta che ciascuno costi
+16,20 € in meno, la metà della differenza. In alternativa il furgone grande dovrebbe salire da 74,81 a
+107,22 €, assorbendo da solo l'intera differenza. Il costo dell'autista e il prezzo del gasolio, da
+soli, non cambiano la scelta: con due furgoni i minuti di lavoro sono di più, quindi un autista più caro allarga il
+divario (il pareggio sarebbe a -150,86 €/h, un valore impossibile); il gasolio pesa un po' meno
+nello scenario 2, ma la differenza è così piccola che il pareggio cadrebbe a 128,99 €/l.</p>
 
 <h2 id="conclusioni">8. Conclusioni</h2>
 <table>
@@ -234,15 +250,15 @@ differenza è troppo piccola per ribaltare la scelta entro valori realistici.</p
     <tr><td>Clienti serviti entro 60 minuti</td><td>3 su 5</td><td>5 su 5</td></tr>
   </tbody>
 </table>
-<p>Se si guarda soltanto al costo conviene il furgone grande, che fa risparmiare 32,41 € a ogni giro; la scelta si
-ribalta solo con un noleggio dei furgoni piccoli molto più basso o con un furgone grande molto più caro. Il quadro
-cambia quando entra in gioco la freschezza: d'estate, senza frigorifero, un furgone solo non riesce a servire
-tutti i clienti entro 60 minuti con nessun ordine di visita, due furgoni ci riescono. Per l'azienda la domanda
-diventa allora un'altra: vale la pena spendere 32,41 € in più a giro per consegnare a tutti in tempo?</p>
+<p>Se si guarda soltanto al costo conviene il furgone grande, che fa risparmiare 32,41 € a ogni giro; la scelta
+si ribalta solo con un noleggio dei furgoni piccoli molto più basso o con un furgone grande molto più caro. Il quadro
+cambia quando entra in gioco la freschezza: d'estate, senza frigorifero, un furgone solo non riesce a servire tutti i
+clienti entro 60 minuti con nessun ordine di visita, due furgoni ci riescono. Per l'azienda la domanda diventa
+allora un'altra: vale la pena spendere 32,41 € in più a giro per consegnare a tutti in tempo?</p>
 <p>Il modello ha dei limiti. Clienti, quantità, tempo di scarico e tempo massimo di consegna sono ipotesi; i tempi
 di percorrenza riflettono il traffico del giorno della rilevazione; il listino Hertz non indica l'IVA e descrive
-i modelli come «o simile»; i prezzi variano uno alla volta. Con molti più clienti l'enumerazione completa non
-sarebbe più praticabile, perché il numero di ordini di visita cresce come il fattoriale del numero di clienti.</p>
+i modelli come «o simile», non garantendo l'unicità dei dati utilizzati per i calcoli; con molti più clienti l'enumerazione completa
+non sarebbe più praticabile, perché il numero di ordini di visita cresce come il fattoriale del numero di clienti.</p>
 
 <h2 id="fonti">9. Fonti</h2>
 <ul>
@@ -254,7 +270,7 @@ sarebbe più praticabile, perché il numero di ordini di visita cresce come il f
   <li>Hertz Italia, <a href="https://images.hertz.com/pdfs/itIT/IT_van_rates.pdf">tariffe giornaliere dei furgoni</a></li>
   <li>Ford Italia, <a href="https://www.ford.it/content/dam/guxeu/it/documents/pricelists/cars/FT-Transit_Custom-2027MY_IT.pdf">brochure Transit Custom MY2027</a></li>
   <li>Fiat Professional, <a href="https://www.media.stellantis.com/uploads/it/model-document/doblovan_40p_ita-638a29954cd70.pdf">brochure Nuovo Doblò, 08/2022</a> (pag. 17)</li>
-  <li>Ontario Ministry of Agriculture, Food and Agribusiness, <a href="https://www.ontario.ca/page/postharvest-handling-and-storage-berries">Postharvest handling and storage of berries</a></li>
+  <li>Ontario Ministry of Agriculture, Food and Agribusiness, <a href="https://web.archive.org/web/2025/https://www.ontario.ca/page/postharvest-handling-and-storage-berries">Postharvest handling and storage of berries</a> (copia d'archivio)</li>
 </ul>
 <p class="nota">Distanze: Google Maps, rilevazione manuale del 03/11/2026. L'elenco completo delle fonti, con data di consultazione, è nel rapporto.</p>
 

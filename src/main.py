@@ -3,8 +3,8 @@ main.py – punto di avvio. Dalla cartella del progetto: python3 src/main.py
 
 Legge e controlla i dati, risolve i due scenari, calcola i costi di un giro
 e l'analisi di sensibilità sui prezzi unitari (noleggi, gasolio, autista);
-poi stampa un riepilogo, salva i risultati in output/risultati.json e
-disegna grafi e grafici in docs/img.
+poi stampa un riepilogo, salva i risultati in output/risultati.json,
+disegna grafi e grafici in docs/img e scrive la pagina docs/index.html.
 """
 
 import json   # per salvare i risultati in un file
@@ -17,6 +17,7 @@ from vrp import risolvi_vrp, arrivi_scenario_2
 from costi import calcola_costi, arrotonda
 from sensibilita import analisi_sensibilita
 from grafici import crea_disegni
+from pagina import genera_pagina
 from percorsi import descrivi_giro
 
 CARTELLA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # la cartella del progetto
@@ -102,7 +103,10 @@ def main():
     # 6. Disegno grafi e grafici per la pagina HTML
     crea_disegni(istanza, tsp, vrp, costi, sensibilita, os.path.join(CARTELLA, "docs", "img"))
 
-    print("Risultati salvati in output/risultati.json, disegni in docs/img")
+    # 7. Scrivo la pagina HTML: il modello src/modello_pagina.html con i numeri di questa esecuzione
+    genera_pagina(istanza, tsp, vrp, costi, sensibilita, os.path.join(CARTELLA, "docs"))
+
+    print("Risultati salvati in output/risultati.json, disegni in docs/img, pagina in docs/index.html")
     print(f"{ROSSO}Pagina con i risultati: {PAGINA_ONLINE}{NORMALE}")
     print()
     print("Marco Giani - L31 Unipegaso")
