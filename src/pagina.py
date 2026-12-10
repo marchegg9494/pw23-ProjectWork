@@ -1,7 +1,7 @@
 """
 pagina.py – scrive la pagina docs/index.html con i risultati del programma.
 
-Inizialmente la pagina HTML era scritta a mani ed i numeri andavano
+Inizialmente nella pagina HTML i numeri andavano
 ricopiati da output/risultati.json. Quella pagina è diventata il modello
 src/modello_pagina.html: il testo è rimasto lo stesso, ma al posto di ogni
 numero c'è un segnaposto, per esempio $totale_1 per il costo dello scenario 1.
