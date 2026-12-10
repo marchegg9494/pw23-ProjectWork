@@ -245,6 +245,7 @@ nello scenario 2, ma la differenza è così piccola che il pareggio cadrebbe a 1
 stesse formule del programma e con i km e i minuti dei giri migliori, che non dipendono dai prezzi: ai valori di
 oggi i totali coincidono con la tabella dei costi.</p>
 <div class="calcolatore">
+  <p class="comandi"><button type="button" id="ripristina">Torna ai prezzi di oggi</button></p>
   <div class="prezzo">
     <label for="veicolo_piccolo">Noleggio giornaliero del furgone piccolo</label>
     <output id="valore_veicolo_piccolo">51,52 €/giorno</output>
@@ -265,12 +266,16 @@ oggi i totali coincidono con la tabella dei costi.</p>
     <output id="valore_costo_orario_autista">25,92 €/h</output>
     <input type="range" id="costo_orario_autista" min="15" max="40" step="0.01" value="25.92" data-decimali="2" data-unita="€/h">
   </div>
-  <div class="scenario"><span>Scenario 1 – un furgone grande</span><span class="totale" id="totale_1">130,86 €</span></div>
-  <div class="barra" id="barra_1"><div class="noleggio"></div><div class="carburante"></div><div class="autista"></div></div>
-  <div class="scenario"><span>Scenario 2 – due furgoni piccoli</span><span class="totale" id="totale_2">163,27 €</span></div>
-  <div class="barra" id="barra_2"><div class="noleggio"></div><div class="carburante"></div><div class="autista"></div></div>
+  <div class="riga" id="riga_1">
+    <div class="scenario"><span>Scenario 1 – un furgone grande <span class="badge">conviene</span></span><span class="totale" id="totale_1">130,86 €</span></div>
+    <div class="barra" id="barra_1"><div class="noleggio"></div><div class="carburante"></div><div class="autista"></div></div>
+  </div>
+  <div class="riga" id="riga_2">
+    <div class="scenario"><span>Scenario 2 – due furgoni piccoli <span class="badge">conviene</span></span><span class="totale" id="totale_2">163,27 €</span></div>
+    <div class="barra" id="barra_2"><div class="noleggio"></div><div class="carburante"></div><div class="autista"></div></div>
+  </div>
   <p class="legenda"><span class="noleggio">Noleggio</span> <span class="carburante">Carburante</span> <span class="autista">Autista</span></p>
-  <p id="esito">Conviene lo <strong>scenario <span id="vincitore">1</span></strong>: costa <strong id="scarto">32,41 €</strong> in meno a giro.</p>
+  <p id="esito"><span id="frase_conviene">Conviene lo <strong>scenario <span id="vincitore">1</span></strong>: costa <strong id="scarto">32,41 €</strong> in meno a giro.</span><span id="frase_pari" hidden>I due scenari costano uguale.</span></p>
 </div>
 <script>
   // Dati dei due giri, scritti da src/pagina.py: il calcolo con altri prezzi è in script.js

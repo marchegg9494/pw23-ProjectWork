@@ -218,13 +218,18 @@ nello scenario 2, ma la differenza è così piccola che il pareggio cadrebbe a $
 stesse formule del programma e con i km e i minuti dei giri migliori, che non dipendono dai prezzi: ai valori di
 oggi i totali coincidono con la tabella dei costi.</p>
 <div class="calcolatore">
+  <p class="comandi"><button type="button" id="ripristina">Torna ai prezzi di oggi</button></p>
 $cursori
-  <div class="scenario"><span>Scenario 1 – un furgone grande</span><span class="totale" id="totale_1">$totale_1 €</span></div>
-  <div class="barra" id="barra_1"><div class="noleggio"></div><div class="carburante"></div><div class="autista"></div></div>
-  <div class="scenario"><span>Scenario 2 – due furgoni piccoli</span><span class="totale" id="totale_2">$totale_2 €</span></div>
-  <div class="barra" id="barra_2"><div class="noleggio"></div><div class="carburante"></div><div class="autista"></div></div>
+  <div class="riga" id="riga_1">
+    <div class="scenario"><span>Scenario 1 – un furgone grande <span class="badge">conviene</span></span><span class="totale" id="totale_1">$totale_1 €</span></div>
+    <div class="barra" id="barra_1"><div class="noleggio"></div><div class="carburante"></div><div class="autista"></div></div>
+  </div>
+  <div class="riga" id="riga_2">
+    <div class="scenario"><span>Scenario 2 – due furgoni piccoli <span class="badge">conviene</span></span><span class="totale" id="totale_2">$totale_2 €</span></div>
+    <div class="barra" id="barra_2"><div class="noleggio"></div><div class="carburante"></div><div class="autista"></div></div>
+  </div>
   <p class="legenda"><span class="noleggio">Noleggio</span> <span class="carburante">Carburante</span> <span class="autista">Autista</span></p>
-  <p id="esito">Conviene lo <strong>scenario <span id="vincitore">$vincitore</span></strong>: costa <strong id="scarto">$differenza €</strong> in meno a giro.</p>
+  <p id="esito"><span id="frase_conviene">Conviene lo <strong>scenario <span id="vincitore">$vincitore</span></strong>: costa <strong id="scarto">$differenza €</strong> in meno a giro.</span><span id="frase_pari" hidden>I due scenari costano uguale.</span></p>
 </div>
 <script>
   // Dati dei due giri, scritti da src/pagina.py: il calcolo con altri prezzi è in script.js
