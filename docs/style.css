@@ -170,6 +170,7 @@ footer {
   --noleggio: #bfccef;
   --carburante: #f7d29b;
   --autista: #a6d6cf;
+  --morbido: cubic-bezier(0.22, 1, 0.36, 1);   /* curva del movimento: parte veloce e rallenta alla fine */
   margin: 16px 0 24px;
   padding: 20px 24px;
   border: 1px solid var(--bordo);
@@ -215,6 +216,16 @@ footer {
   background: white;
   border: 2px solid var(--blu);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s var(--morbido);
+}
+
+.prezzo input[type=range]:active::-webkit-slider-thumb {   /* mentre lo si trascina, il pallino si ingrandisce un po' */
+  transform: scale(1.2);
+}
+
+.prezzo input[type=range]:focus-visible {   /* chi usa la tastiera vede quale cursore è attivo */
+  outline: 3px solid rgba(30, 64, 175, 0.3);
+  outline-offset: 6px;
 }
 
 .prezzo input[type=range]::-moz-range-thumb {   /* Firefox usa un nome diverso per il pallino */
@@ -253,6 +264,7 @@ footer {
   overflow: hidden;
   white-space: nowrap;
   font-size: 13px;
+  transition: width 0.5s var(--morbido);   /* la voce si allunga o si accorcia invece di saltare */
 }
 
 .barra .noleggio, .legenda .noleggio::before { background: var(--noleggio); }
@@ -284,4 +296,56 @@ footer {
   border: 1px solid #bbf7d0;
   border-radius: 8px;
   background: #f0fdf4;
+}
+
+/* Lo scenario che conviene ha l'etichetta «conviene», l'altro si schiarisce (le classi le mette script.js). */
+.riga {
+  transition: opacity 0.4s var(--morbido);
+}
+
+.riga.perde {
+  opacity: 0.6;
+}
+
+.badge {
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #15803d;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  opacity: 0;   /* nascosta finché lo scenario non conviene */
+  transition: opacity 0.35s var(--morbido);
+}
+
+.riga.vince .badge {
+  opacity: 1;
+}
+
+.comandi {
+  margin: 0 0 8px;
+  text-align: right;
+}
+
+.comandi button {
+  padding: 4px 14px;
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: white;
+  color: var(--blu);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.comandi button:hover {
+  background: #eff6ff;
+}
+
+/* Chi nelle impostazioni del sistema ha chiesto meno animazioni vede i cambi senza movimento. */
+@media (prefers-reduced-motion: reduce) {
+  .calcolatore * {
+    transition: none !important;
+  }
 }
