@@ -25,6 +25,12 @@ immagini sono già nel repository). La pagina non va modificata a mano: il testo
 `src/modello_pagina.html`, dove al posto dei numeri ci sono i segnaposti (`$nome`) che `src/pagina.py`
 riempie con i risultati a ogni esecuzione di `main.py`.
 
+In fondo alla sezione 7 della pagina, «Prova con altri prezzi», quattro cursori permettono di cambiare
+insieme i due noleggi, il prezzo del gasolio e il costo orario dell'autista: `docs/script.js` ricalcola
+nel browser il costo di un giro dei due scenari, con le stesse formule di `src/costi.py`, e indica quale
+conviene. I percorsi non si ricalcolano, perché i prezzi non cambiano km e minuti: i dati dei due giri
+migliori li scrive `src/pagina.py` nella pagina. Con i prezzi di oggi i totali coincidono con quelli del programma.
+
 ## Struttura
 
 - `data/nodi.csv`: deposito e cinque clienti, con abitanti (ISTAT al 1/1/2025) e coordinate.
@@ -43,6 +49,7 @@ riempie con i risultati a ogni esecuzione di `main.py`.
 
 - `docs/index.html`: pagina con i risultati dello studio, scritta dal programma
 - `docs/style.css`: foglio di stile per index.html
+- `docs/script.js`: cursori dei prezzi, ricalcolo dei costi nel browser e barre dei due scenari
 - `docs/img/`: cartella in cui vengono salvati i grafici generati da matplotlib
 
 - `output/risultati.json`: risultati dell'esecuzione del programma
